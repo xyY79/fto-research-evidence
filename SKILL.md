@@ -2,7 +2,7 @@
 name: fto-research-evidence
 description: 用于 FTO/RANS/CHT 研究的文献矩阵、证据卡、伴随与灵敏度链审计、研究设计、论断核验或状态交接。普通概念问答、摘要和润色不触发。
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Codex"
 ---
 
@@ -56,6 +56,12 @@ metadata:
 10. **保留负结果。** 保留失败、无增益、冲突、缺证据和停止原因；不能用更宽松的物理约束
     或选择性报告制造 `PASS`。
 
+## 拓扑优化复盘与决策
+
+涉及优化轨迹、梯度验收或方案比较时，按问题选读 [拓扑优化判据](references/topology-decisions.md)。
+先区分原问题、实际更新规则和独立评价。用已完成的记录回答历史问题；评估用户对已完成工作的理解时，
+不把尚未开展的研究列为认知缺口。仅在请求研究设计时展开未来试验。
+
 ## 默认工作流
 
 ### 1. 识别任务和证据范围
@@ -103,7 +109,7 @@ publication_status, local_evidence_status, next_question
 2. **推断**：明确写 `INFERRED_GAP` 或 `INFERENCE`；
 3. **未核验**：缺页码、版本、远端权限、实现或独立验证的部分；
 4. **科学门槛**：当前是 `PASS / PARTIAL / FAIL / NO_GAIN / INCONCLUSIVE / NOT_ASSESSED`；
-5. **下一步**：最小、可执行、预算有界的验证动作；
+5. **下一步**：仅在涉及后续决策时给最小、预算有界的动作；历史复盘说明当时为何继续或停止；
 6. **禁止外推**：当前证据不能支持的更强表述。
 
 ## FTO 研究主线的默认检查重点

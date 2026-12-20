@@ -1,11 +1,6 @@
 ---
 name: fto-research-evidence
-description: >
-  面向高 Re RANS/CHT 流体拓扑优化、流热固耦合和连续/离散伴随研究的证据型科研工作流。
-  用于文献矩阵总览、论文证据卡、作者限制与研究者推断缺口分离、伴随/灵敏度链审计、
-  受约束 FTO 研究设计、论文 claim 核验和研究状态交接。触发于 FTO、RANS、CHT、
-  拓扑优化、伴随灵敏度、过滤投影、Darcy/Forchheimer、壁面处理或文献矩阵任务；
-  不在普通摘要、普通润色或无证据的“全球新颖性”判断中自动触发。
+description: 用于 FTO/RANS/CHT 研究的文献矩阵、证据卡、伴随与灵敏度链审计、研究设计、论断核验或状态交接。普通概念问答、摘要和润色不触发。
 metadata:
   version: "1.0.0"
   author: "Codex"

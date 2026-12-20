@@ -1,0 +1,4 @@
+interface:
+  display_name: "FTO Research Evidence"
+  short_description: "Evidence-first FTO research workflow"
+  default_prompt: "Use $fto-research-evidence to audit literature evidence, identify bounded research gaps, review adjoint sensitivity chains, and design verifiable FTO studies."

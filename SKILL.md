@@ -1,8 +1,8 @@
 ---
 name: fto-research-evidence
-description: 用于 FTO/RANS/CHT 研究的文献矩阵、证据卡、伴随与灵敏度链审计、研究设计、论断核验或状态交接。普通概念问答、摘要和润色不触发。
+description: 用于 FTO/RANS/CHT 研究的文献证据、伴随与灵敏度审计、研究设计、论断核验、优化结果后处理与可视化交付，以及状态交接。优化阶段总结、提前停止和最终交付默认包含图形。普通概念问答、摘要和润色不触发。
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Codex"
 ---
 
@@ -29,6 +29,7 @@ metadata:
 | `adjoint-audit` | 连续/离散伴随、梯度、灵敏度、FD/Taylor 检查 | 灵敏度链审计表和科学门槛 |
 | `study-design` | 设计博士课题、基线、消融或验证路线 | 有约束的研究问题、最小实验、停止条件 |
 | `claim-audit` | 审查论文、报告、答辩中的比较性表述 | `KEEP / REPHRASE / INFERENCE / NEEDS_EVIDENCE` |
+| `optimization-postprocess` | 优化结果后处理、阶段总结、提前停止或最终交付 | 目标与约束曲线、10 张设计演化图、最终设计及物理场、可复现绘图与图形验收 |
 | `checkpoint` | 跨轮执行、失败恢复、交接 | 三层状态、预算、证据路径、下一步 |
 
 ## 不可省略的判断规则
@@ -55,6 +56,12 @@ metadata:
    均明确时，才可使用“完整复现/完整验证”。否则使用 `PARTIAL` 或 `NOT_ASSESSED`。
 10. **保留负结果。** 保留失败、无增益、冲突、缺证据和停止原因；不能用更宽松的物理约束
     或选择性报告制造 `PASS`。
+11. **优化结果必须有可视化交付。** 优化阶段总结、提前停止和最终交付默认进入
+    `optimization-postprocess`；仅提供数据、日志、检查点或文件链接不算完成结果展示。
+    绘制目标与约束历史、按总迭代区间均匀选取的 10 张设计演化图，以及最终设计和适用物理场。
+    按 `science-plot-4-ast-v1` 绘图并实际检查导出图像；详细抽样、缺失数据与交付规则见
+    [优化结果后处理](references/optimization-postprocessing.md)。用户明确只要数据或缩小范围时遵从，
+    纯状态查询和文献问答不因此触发绘图。
 
 ## 拓扑优化复盘与决策
 
@@ -98,6 +105,9 @@ publication_status, local_evidence_status, next_question
 - `study-design`：固定几何、物理模型、目标、约束、预算、比较组和停止条件；先给最小
   基线，再给单因素消融和独立参考验证。详见 [references/research-gap-workflow.md](references/research-gap-workflow.md)。
 - `claim-audit`：逐条输出 claim、证据锚点、状态标签、建议改写和缺口；必要限制不能删除。
+- `optimization-postprocess`：按 [优化结果后处理](references/optimization-postprocessing.md)
+  从已完成的原始结果生成图形、执行 AST 风格导出与视觉检查，并在回复中展示关键图。
+  与 `checkpoint` 组合时保留三层状态和停止原因；图形通过不升级梯度、收敛或独立验证结论。
 - `checkpoint`：按 [references/research-status-and-gates.md](references/research-status-and-gates.md)
   写入三层状态、预算、失败证据、恢复点和下一条可执行步骤。
 
@@ -136,6 +146,7 @@ publication_status, local_evidence_status, next_question
 - 伴随、灵敏度和梯度：`references/adjoint-sensitivity-audit.md`
 - 缺口与研究设计：`references/research-gap-workflow.md`
 - 状态、门槛和 checkpoint：`references/research-status-and-gates.md`
+- 优化历史、设计演化与最终物理场交付：`references/optimization-postprocessing.md`
 
 如需机械检查结构化记录，可运行：
 

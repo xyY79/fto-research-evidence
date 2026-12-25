@@ -1,4 +1,4 @@
 interface:
   display_name: "FTO Research Evidence"
-  short_description: "Evidence-first FTO research workflow"
-  default_prompt: "Use $fto-research-evidence to audit literature evidence, identify bounded research gaps, review adjoint sensitivity chains, and design verifiable FTO studies."
+  short_description: "FTO evidence audits and optimization visualization"
+  default_prompt: "Use $fto-research-evidence to audit research evidence and adjoint sensitivities, design verifiable studies, or deliver optimization results with history curves, ten design snapshots, and final physical fields in science-plot-4-ast-v1 style."
